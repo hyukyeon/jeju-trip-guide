@@ -687,7 +687,7 @@
             <h3 class="card-title">🗓️ 일차별 핵심 일정</h3>
             <div style="display:flex; flex-direction:column; gap:10px;">
               <div style="padding:10px 12px; border-left:4px solid #0f4c5c; background:var(--surface-soft); border-radius:0 10px 10px 0; cursor:pointer;" onclick="switchToTab('tab-day1')">
-                <strong style="color:#0f4c5c;">1일차 · 1/9(토)</strong> <span style="font-size:13px; color:var(--text-muted); margin-left:6px;">인천 출발(20:20) → 제주 도착(약 21:35) → 아루미 호텔 협재점(약 22:30 체크인)</span>
+                <strong style="color:#0f4c5c;">1일차 · 1/9(토)</strong> <span style="font-size:13px; color:var(--text-muted); margin-left:6px;">인천 출발(20:20) → 제주 도착(약 21:35) → 날씨가 좋으면 새별오름에서 별 보기 → 아루미 호텔</span>
               </div>
               <div style="padding:10px 12px; border-left:4px solid #e36414; background:var(--surface-soft); border-radius:0 10px 10px 0; cursor:pointer;" onclick="switchToTab('tab-day2')">
                 <strong style="color:#e36414;">2일차 · 1/10(일)</strong> <span style="font-size:13px; color:var(--text-muted); margin-left:6px;">협재해변 → 수우동 → 산방산탄산온천 → 카페 루시아 → 연돈(예약 성공 시) → 랜딩관 & 불꽃놀이</span>
@@ -747,7 +747,7 @@
             <ul class="bullet-list">
               <li><strong>출발 / 도착</strong>: 20:20 인천 출발 → 약 21:35 제주국제공항 도착</li>
               <li><strong>렌터카</strong>: 공항 수하물 수취 후 카시트 장착 차량 픽업 (약 21:50경 출발)</li>
-              <li><strong>숙소 이동</strong>: 제주공항 → 아루미 호텔 협재점 (약 40~45분, 22:30경 체크인)</li>
+              <li><strong>선택 일정</strong>: 날씨가 맑고 여유가 있을 때 새별오름 주차장에서 잠시 별 관측 (들르면 숙소 약 23:00~23:30, 아니면 바로 이동)</li>
             </ul>
           </div>
           <div class="detail-box">
@@ -858,8 +858,8 @@
     const DAY_GUIDES = {
       1: {
         title: '1일차 가이드북 · 1/9(토) 밤 도착 & 협재 숙소',
-        subtitle: '늦은 밤 제주 도착 후, 내일 아침 협재 일정을 편하게 시작하기 위해 한림·협재 가성비 숙소에서 휴식하는 날입니다.',
-        totalDrive: '총 차량 이동 약 40~45분'
+        subtitle: '늦은 밤 제주 도착 후 날씨가 맑고 여유가 있으면 새별오름 주차장에서 잠시 별을 보고, 아니면 바로 숙소로 이동합니다.',
+        totalDrive: '총 차량 이동 약 50~60분 (별 관측 시)'
       },
       2: {
         title: '2일차 가이드북 · 1/10(일) 협재 · 산방산 · 신화월드',
@@ -895,10 +895,21 @@
         defaultPhoto: null
       },
       {
-        id: 'd1-aroomi', day: 1, order: 2, time: '1/9(토) 약 22:30',
+        id: 'd1-saebyeol', day: 1, order: 2, time: '1/9(토) 약 22:20 · 날씨가 좋을 때 선택',
+        name: '새별오름 주차장 별 보기 (선택 일정)', category: 'spot',
+        lat: 33.366842, lng: 126.357771, address: '제주시 애월읍 봉성리 산 59-8', hours: '야간 방문 전 현장·기상 상황 확인',
+        transit: { time: '약 25~30분', dist: '약 25km', mode: '제주공항 → 새별오름 주차장' },
+        highlights: ['하늘이 맑고 도착이 늦어지지 않았을 때 주차장에서 잠시 별 관측', '오름 등반은 하지 않고 지정된 주차 구역에서 안전하게 관측'],
+        fees: ['주차장 이용·관측 비용 없음 (현장 안내 우선)'],
+        alert: '날씨가 흐리거나 바람이 강한 경우, 항공편 지연·아이 피로가 있으면 들르지 말고 바로 숙소로 이동하세요. 밤에는 오름에 올라가지 마세요.',
+        toddlerTip: '밤늦은 야외라 체감온도가 낮을 수 있습니다. 아이가 깨어 있거나 컨디션이 좋을 때만 짧게 머물고, 차 안에서 기다릴 경우 보호자가 함께 있어 주세요.',
+        defaultPhoto: null
+      },
+      {
+        id: 'd1-aroomi', day: 1, order: 3, time: '1/9(토) 약 22:30 바로 이동 / 23:00~23:30 별 관측 시',
         name: '아루미 호텔 협재점 (1일차 확정 숙소)', category: 'lodging',
         lat: 33.413114, lng: 126.2567483, address: '제주시 한림읍 한림로 545 (한림항 인근)', hours: '24시간 상시 체크인 가능',
-        transit: { time: '약 40~45분', dist: '약 30km', mode: '애월 해안·일주서로 야간 드라이브' },
+        transit: { time: '약 25~30분', dist: '약 20km', mode: '새별오름 주차장 → 아루미 호텔 협재점' },
         highlights: ['첫날 밤 수면 전용 가성비 숙소(5만원 이하 확정)', '24시간 체크인 가능해 밤 10시 반 이후 입실도 문제없음', '내일 아침 협재해변·수우동까지 차로 5분 거리'],
         fees: ['확정 숙박 (5만원 이하)'],
         toddlerTip: '밤 10시 반경 늦은 체크인이므로 아기 세면·취침 준비물을 가장 위쪽 가방에 따로 챙겨두면 편합니다.',
